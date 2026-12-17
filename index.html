@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>커피사촌로스터스 | COFFEE SACHON ROASTERS</title>
+  <meta name="description" content="커피사촌로스터스 공식 안내 페이지" />
+  <style>
+    :root {
+      --bg-base: #f4f2ee;
+      --ink: #22201e;
+      --muted: #6b655e;
+      --line: rgba(34, 32, 30, 0.10);
+      --line-hover: rgba(34, 32, 30, 0.28);
+      --card: rgba(255, 255, 255, 0.78);
+      --card-hover: rgba(255, 255, 255, 0.94);
+      --icon-bg: rgba(34, 32, 30, 0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+    }
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background-color: var(--bg-base);
+      background-image: url("bg.jpg");
+      background-size: cover;
+      background-position: center top;
+      background-attachment: fixed;
+      color: var(--ink);
+      display: flex;
+      justify-content: center;
+      padding: 52px 20px calc(52px + env(safe-area-inset-bottom));
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 430px;
+    }
+    .brand {
+      text-align: center;
+      margin-bottom: 36px;
+      padding: 8px 0 4px;
+    }
+    .brand-logo {
+      display: block;
+      width: 248px;
+      max-width: 74%;
+      height: auto;
+      margin: 0 auto;
+    }
+    .brand-ko {
+      margin-top: 14px;
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(34, 32, 30, 0.68);
+      letter-spacing: 0.44em;
+      padding-left: 0.44em;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(34, 32, 30, 0.56);
+      letter-spacing: 0.08em;
+      margin: 26px 4px 10px;
+    }
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-decoration: none;
+      color: var(--ink);
+      transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .link-card:hover {
+      transform: translateY(-1px);
+      background: var(--card-hover);
+      border-color: var(--line-hover);
+      box-shadow: 0 8px 22px rgba(34, 32, 30, 0.06);
+    }
+    .link-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+    .icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--icon-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+    .icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .icon-ig {
+      background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+      color: #ffffff;
+    }
+    .icon-naver {
+      background: #03C75A;
+      color: #ffffff;
+    }
+    .thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(34, 32, 30, 0.08);
+      flex-shrink: 0;
+      background: var(--icon-bg);
+    }
+    .mood-card {
+      display: block;
+      position: relative;
+      margin-top: 22px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #1d1a17;
+      text-decoration: none;
+      aspect-ratio: 4 / 3;
+      box-shadow: 0 8px 24px rgba(34, 32, 30, 0.07);
+    }
+    .mood-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 48%;
+      display: block;
+    }
+    .mood-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 28px 16px 14px;
+      background: linear-gradient(to top, rgba(22, 19, 16, 0.68), rgba(22, 19, 16, 0));
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      color: #fff;
+    }
+    .mood-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .mood-sub {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-top: 2px;
+    }
+    .mood-arrow {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .link-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .link-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .arrow {
+      color: rgba(34, 32, 30, 0.42);
+      font-size: 15px;
+      margin-left: 10px;
+      flex-shrink: 0;
+      transition: transform 0.16s ease, color 0.16s ease;
+    }
+    .link-card:hover .arrow {
+      transform: translateX(2px);
+      color: var(--ink);
+    }
+    .footer {
+      margin-top: 38px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .footer-tagline {
+      font-size: 12px;
+      color: rgba(34, 32, 30, 0.68);
+      margin-bottom: 8px;
+      letter-spacing: 0.01em;
+    }
+    .footer a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(34, 32, 30, 0.28);
+      padding-bottom: 1px;
+    }
+    @media (max-width: 480px) {
+      body {
+        background-attachment: scroll;
+        padding-top: 42px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="brand">
+      <img class="brand-logo" src="logo.png" alt="COFFEE SACHON ROASTERS" />
+    </header>
+
+    <div class="section-label">ONLINE STORE</div>
+    <nav class="links" aria-label="스마트스토어 상품">
+      <a class="link-card" href="https://smartstore.naver.com/coffeesachon/category/1cb7fb29d558498cb8a41d91c95aa696" target="_blank" rel="noopener">
+        <div class="link-left">
+          <img class="thumb" src="single.jpg" alt="싱글 오리진 원두" />
+          <div>
+            <div class="link-title">싱글 오리진 원두</div>
+            <div class="link-sub">산지별 개성이 살아있는 스페셜티 싱글 오리진</div>
+          </div>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="link-card" href="https://smartstore.naver.com/coffeesachon/category/dabc91233216449093a2d4c2592333ac" target="_blank" rel="noopener">
+        <div class="link-left">
+          <img class="thumb" src="bean.jpg" alt="블렌드 원두" />
+          <div>
+            <div class="link-title">블렌드 원두</div>
+            <div class="link-sub">시즌블렌드, 데일리블렌드, 디카페인, 하프카페인</div>
+          </div>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="link-card" href="https://smartstore.naver.com/coffeesachon/search?q=%EB%8C%80%EC%9A%A9%EB%9F%89" target="_blank" rel="noopener">
+        <div class="link-left">
+          <img class="thumb" src="bulk.jpg" alt="대용량 원두" />
+          <div>
+            <div class="link-title">대용량 원두</div>
+            <div class="link-sub">500g · 1kg 무료배송 대용량 패키지</div>
+          </div>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="link-card" href="https://smartstore.naver.com/coffeesachon/category/0963a09d5e00421db26cd9598cb58653" target="_blank" rel="noopener">
+        <div class="link-left">
+          <img class="thumb" src="dripbag.jpg" alt="드립백" />
+          <div>
+            <div class="link-title">드립백</div>
+            <div class="link-sub">미세플라스틱 걱정없는 15그램 대용량 원터치 드립백</div>
+          </div>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="link-card" href="https://smartstore.naver.com/coffeesachon/products/4791818302" target="_blank" rel="noopener">
+        <div class="link-left">
+          <img class="thumb" src="giftset.jpg" alt="선물 세트" />
+          <div>
+            <div class="link-title">선물 세트</div>
+            <div class="link-sub">스페셜티 드립백 선물세트 (10개입)</div>
+          </div>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+    </nav>
+
+    <a class="mood-card" href="https://smartstore.naver.com/coffeesachon/category/0963a09d5e00421db26cd9598cb58653" target="_blank" rel="noopener" aria-label="스페셜티 드립백 추출 영상 보기">
+      <img src="drip.webp" alt="스페셜티 드립백 추출 영상" />
+      <div class="mood-overlay">
+        <div>
+          <div class="mood-title">집에서도 간편하게, 스페셜티 드립백</div>
+          <div class="mood-sub">종이필터로 진하게 내려 마시는 15g 한 잔</div>
+        </div>
+        <span class="mood-arrow">→</span>
+      </div>
+    </a>
+
+    <div class="section-label">CHANNEL &amp; ROASTERY</div>
+    <nav class="links" aria-label="채널 및 매장 안내">
+      <a class="link-card" href="https://www.instagram.com/coffeesachon/" target="_blank" rel="noopener">
+        <div class="link-left">
+          <div class="icon icon-ig">
+            <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none"/></svg>
+          </div>
+          <div>
+            <div class="link-title">인스타그램</div>
+            <div class="link-sub">@coffeesachon · 로스터리 소식</div>
+          </div>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="link-card" href="https://map.naver.com/p/entry/place/1432725459" target="_blank" rel="noopener">
+        <div class="link-left">
+          <div class="icon icon-naver">
+            <svg viewBox="0 0 24 24"><path d="M12 21s6.5-5.8 6.5-11.2a6.5 6.5 0 1 0-13 0C5.5 15.2 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.2"/></svg>
+          </div>
+          <div>
+            <div class="link-title">네이버 지도</div>
+            <div class="link-sub">경기 고양시 일산동구 위시티로 43 1층</div>
+          </div>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+    </nav>
+
+    <footer class="footer">
+      <p class="footer-tagline">Friendly &amp; Harmless Coffee · Right by Your Side Every Day</p>
+      <p>경기도 고양시 일산동구 위시티로 43 1층 · 0507-1324-4343</p>
+      <p style="margin-top:4px;"><a href="https://smartstore.naver.com/coffeesachon" target="_blank" rel="noopener">스마트스토어 전체보기</a></p>
+      <p class="brand-ko">커피사촌로스터스</p>
+    </footer>
+  </main>
+</body>
+</html>
